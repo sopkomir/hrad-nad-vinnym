@@ -2124,9 +2124,9 @@ function furnish(){
   box(1.0,0.06,0.6,W,13.2,fy+0.8,2.5);box(0.3,0.02,0.4,M('#efe3c4'),13.2,fy+0.84,2.5);OB('komora',13.2,2.5,1.1,0.7);torch(8.84,fy+2.6,4.6);
   // --- sieň na poschodí
   const sy=5.6;
-  box(6,0.1,1.2,W,13.75,sy+0.8,5.9);for(const x of[11.1,16.4])box(0.15,0.75,1.0,Wd,x,sy+0.38,5.9);
+  box(6,0.1,1.2,W,13.75,sy+0.8,5.35);for(const x of[11.1,16.4])box(0.15,0.75,1.0,Wd,x,sy+0.38,5.35);cyl(0.06,0.05,0.18,M('#b08a3a'),13.1,sy+0.94,5.2);box(0.35,0.01,0.45,M('#efe3c4'),14.4,sy+0.86,5.3);
   const chair=new T.Group();chair.position.set(13.75,sy,6.65);scene.add(chair);[[0,0.25,0,0.75,0.08,0.7],[0,1.0,0.32,0.75,1.4,0.08]].forEach(([x,y,z,w,h,d])=>{const b=new T.Mesh(new T.BoxGeometry(w,h,d),Wd);b.position.set(x,y+0.25,z);b.castShadow=true;chair.add(b);});
-  OB('sien',13.75,6.1,6.4,1.6);
+  OB('sien',13.75,5.8,6.4,1.9);
   box(6.4,0.1,1.0,W,14,sy+0.75,1.5);for(const x of[11.1,16.9])box(0.15,0.7,0.8,Wd,x,sy+0.35,1.5);box(6.4,0.1,0.35,Wd,14,sy+0.45,0.65);box(6.4,0.1,0.35,Wd,14,sy+0.45,2.35);OB('sien',14,1.5,6.8,2.2);
   for(let i=0;i<5;i++){const x=11.8+i*1.1;cyl(0.12,0.1,0.06,M('#c9c1b0'),x,sy+0.83,1.5);if(i%2)cyl(0.05,0.07,0.2,M('#8a6a48'),x+0.3,sy+0.9,1.3);const br=new T.Mesh(new T.SphereGeometry(0.1,8,6),M('#b07a3a'));br.scale.set(1.4,0.7,1);br.position.set(x-0.2,sy+0.86,1.75);scene.add(br);}
   {const roast=new T.Mesh(new T.SphereGeometry(0.22,10,8),M('#8a4a24'));roast.scale.set(1.3,0.8,1);roast.position.set(14,sy+0.95,1.5);scene.add(roast);}
@@ -2460,9 +2460,9 @@ const RIVER=(()=>{const P=[];for(let z=-760;z<=440;z+=40)P.push([riverX0(z),z]);
 function riverD(x,z){let m=1e9;for(let i=0;i<RIVER.length-1;i++){const a=RIVER[i],b=RIVER[i+1],dx=b[0]-a[0],dz=b[1]-a[1];const t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)));const ex=a[0]+dx*t-x,ez=a[1]+dz*t-z;const d=ex*ex+ez*ez;if(d<m)m=d;}return Math.sqrt(m);}
 function riverSample(){const i=Math.floor(Math.random()*(RIVER.length-1)),a=RIVER[i],b=RIVER[i+1],t=Math.random();const dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);return{x:a[0]+dx*t,z:a[1]+dz*t,nx:-dz/L,nz:dx/L};}
 const riverX=z=>{let best=null,bd=1e9;for(let i=0;i<RIVER.length-1;i++){const a=RIVER[i],b=RIVER[i+1];if((z-a[1])*(z-b[1])<=0&&a[1]!==b[1]){const x=a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1]);if(Math.abs(x+200)<bd){bd=Math.abs(x+200);best=x;}}}return best??riverX0(z);};
-const CASTLE_M=[-232,600],ROT=[-190,632],CH_M=[-133,622];
+const CASTLE_M=[-232,600],ROT=[-190,620],CH_M=[-133,652];
 const NEWV=[['Trnava pri Laborci',-140,5,1249,0.4,12],['Kaluža',318,12,1336,-0.3,10],['Klokočov',498,87,1358,0.2,10],['Hažín',435,654,1336,1.2,10],['Petrovce nad Laborcom',-436,181,1254,1.0,10],['Lesné',-810,181,1254,0.6,8]];
-const PLACES={vinne:[110,108],mich:[-150,662],vzal:[265,588],mzal:[305,519],tour:[195,30],treb:[20,-150],salas:[-120,-430],bench:[-40,84]};
+const PLACES={vinne:[121.4,118.1],mich:[-150,662],vzal:[265,588],mzal:[305,519],tour:[195,30],treb:[20,-150],salas:[-120,-430],bench:[-40,84]};
 // zarovnané plochy (turnaj, prak, salaš, dediny na svahu)
 const FLATS=[];
 function addFlat(x,z,hw,hd,fall=14){FLATS.push({x,z,hw,hd,fall,h:tH0(x,z)});}
@@ -2629,8 +2629,8 @@ function buildTerrain(){
 }
 
 // ---------- VODA a CESTY ----------
-const ROADS2=[[[-140,5],[-110,80],[-20,150],[60,162],[100,150]],[[318,12],[230,45],[150,85],[118,100]],[[498,87],[400,50],[318,12]],[[435,654],[365,600],[302,545]],[[-436,181],[-380,350],[-330,500],[-310,622]],[[-810,181],[-600,182],[-436,181]]];
-const ROAD=[[-185,1000],[-175,800],[-160,640],[-140,520],[-40,380],[45,250],[95,165],[110,108],[122,40],[100,-60],[62,-150],[45,-300],[30,-500],[20,-760]];
+const ROADS2=[[[-140,5],[-110,80],[-20,150],[60,162],[117,140]],[[318,12],[230,45],[150,85],[124,102]],[[498,87],[400,50],[318,12]],[[435,654],[365,600],[302,545]],[[-436,181],[-380,350],[-330,500],[-310,622]],[[-810,181],[-600,182],[-436,181]]];
+const ROAD=[[-185,1000],[-175,800],[-160,640],[-140,520],[-40,380],[45,250],[95,165],[116,148],[125,96],[122,40],[100,-60],[62,-150],[45,-300],[30,-500],[20,-760]];
 function buildWaterRoads(){
   const water=phong('#4c7a90',{shininess:90,specular:'#cfe3ee',map:(()=>{const t=TX.water.clone();t.needsUpdate=true;t.repeat.set(0.05,0.05);return t;})()});
   anims.push(t=>{water.map.offset.set(t*0.004,-t*0.03);});
@@ -2848,12 +2848,16 @@ function bakeStatic(root){
     const mesh=new T.Mesh(G,m);mesh.castShadow=list[0].castShadow;mesh.receiveShadow=true;out.add(mesh);}
   scene.remove(root);scene.add(out);return out;
 }
+function footMM(x,z,rot,x0,x1,z0,z1){const c=Math.cos(rot),sn=Math.sin(rot);let mn=1e9,mx=-1e9;for(let i=0;i<=3;i++)for(let j=0;j<=3;j++){const lx=x0+(x1-x0)*i/3,lz=z0+(z1-z0)*j/3;const h=tH(x+lx*c+lz*sn,z-lx*sn+lz*c);mn=Math.min(mn,h);mx=Math.max(mx,h);}return [mn,mx];}
 function house(x,z,rot,opt={}){
   if(!HM.stone){HM.stone=mat('#9a9282',TX.stone,2);HM.log=mat('#6f5236',TX.wood,2);HM.thatch=mat('#b29a68',TX.thatch,3);HM.ridge=mat('#8a744a',TX.thatch,1);}
-  const g=new T.Group();const y=tH(x,z);
+  const g=new T.Group();
   const wallM=opt.wall||mat(R()<0.5?'#e7dfcc':'#d9c9a6',R()<0.4?TX.wood:TX.plaster,3);
   const w=opt.w||5.5,d=opt.d||9;
-  g.add(at(box(w,3,d,wallM),0,1.5,0));g.add(at(box(w+0.2,0.45,d+0.2,HM.stone),0,0.12,0));
+  // na svahu: dom stojí na úrovni horného okraja, pod ním kamenná podmurovka až po terén
+  const [fmn,fmx]=footMM(x,z,rot,-w/2-0.3,w/2+0.3,-d/2-0.3,d/2+0.3);const fr=fmx-fmn,y=fr<0.35?tH(x,z):fr<1.2?fmx-0.1:fmn+1.1+(fr-1.2)*0.45;
+  g.add(at(box(w,3,d,wallM),0,1.5,0));{const fh=y-fmn+0.6;g.add(at(box(w+0.2,fh,d+0.2,HM.stone),0,0.25-fh/2,0));}
+  {const c=Math.cos(rot),sn=Math.sin(rot),lx=w/2+0.8,lz=d*0.15;const gy=tH(x+lx*c+lz*sn,z-lx*sn+lz*c);const st=y-gy;if(st>0.35){const n=Math.min(6,Math.ceil(st/0.3));for(let i=0;i<n;i++){const hh=st*(n-i)/n;g.add(at(box(0.5,hh+0.3,1.3,HM.stone),w/2+0.35+i*0.5,-st+hh/2+0.05,lz));}}}
   for(const sx of[-1,1])for(const sz of[-1,1])g.add(at(box(0.32,3,0.32,HM.log),sx*w/2,1.5,sz*d/2));
   g.add(at(box(w+0.1,0.22,d+0.1,HM.log),0,3.0,0));
   const rh=opt.rh||4.4;const r=gable(w,d,rh,opt.roof||HM.thatch,0.6);r.position.y=3;g.add(r);
@@ -2893,7 +2897,7 @@ function villageDetails(){const d=new T.Object3D();
   VG.hives.forEach(([x,z,a],i)=>{for(let k=0;k<3;k++){const px=x+Math.sin(a)*k*1.1,pz=z+Math.cos(a)*k*1.1;d.position.set(px,tH(px,pz)+0.3,pz);d.rotation.set(0,0,0);d.scale.set(1,1,1);d.updateMatrix();hm.setMatrixAt(i*3+k,d.matrix);}});scene.add(hm);}
 function village(cx,cz,dir,n,spread,opt={}){
   const dx=Math.cos(dir),dz=Math.sin(dir),nx=-dz,nz=dx;const houses=[];
-  for(let i=0;i<n;i++){const side=i%2?1:-1;const t=(Math.floor(i/2)-(n/4))*spread+(R()-0.5)*2;
+  for(let i=0;i<n;i++){const side=i%2?1:-1;const t=(Math.floor(i/2)-(n/4))*spread+(R()-0.5)*2;if(opt.skip&&opt.skip.includes(i))continue;
     const x=cx+dx*t+nx*side*13,z=cz+dz*t+nz*side*13;const rot=-dir+(side>0?Math.PI/2:-Math.PI/2)+Math.PI/2;
     houses.push(house(x,z,Math.atan2(nx*side,nz*side)+Math.PI/2*0,opt));
     // záhrada za domom: hriadky, ovocné stromy, občas pec na chlieb alebo úle
@@ -2912,8 +2916,12 @@ function village(cx,cz,dir,n,spread,opt={}){
   const sw=cyl(0.09,0.09,9,mat('#6b5236'),5);sw.position.set(wx+2,wy+6,wz);sw.rotation.z=1.15;scene.add(sw);
   return houses;
 }
-function church(x,z,rot,opt){
-  const g=new T.Group();g.position.set(x,tH(x,z),z);g.rotation.y=rot;(STATIC||scene).add(g);
+const CHURCHES=[];
+function church(x,z,rot,opt){CHURCHES.push([x,z]);
+  const [cmn,cmx]=footMM(x,z,rot,-4,4,opt.tower?-12.2:-8,11);const cy=cmx-cmn<0.35?tH(x,z):cmx-0.1;
+  const g=new T.Group();g.position.set(x,cy,z);g.rotation.y=rot;(STATIC||scene).add(g);
+  const gl=(lx,lz)=>{const c=Math.cos(rot),sn=Math.sin(rot);return tH(x+lx*c+lz*sn,z-lx*sn+lz*c)-cy;};
+  if(cmx-cmn>=0.35){const fh=cy-cmn+0.8;const fm=mat('#a49c8c',TX.stone,2);g.add(at(box(8.3,fh,15.8,fm),0,0.3-fh/2,0));g.add(at(box(7.2,fh,3.6,fm),0,0.3-fh/2,8.2));if(opt.tower)g.add(at(box(5.4,fh,5.4,fm),0,0.3-fh/2,-9.5));}
   const wm=opt.wood?mat('#8a6a48',TX.wood,3):mat('#ece6da',TX.plaster,5);
   g.add(at(box(7.5,7,15,wm),0,3.5,0));const r=gable(7.5,15,5.2,opt.wood?mat('#7a6a54',TX.shingle,3):mat('#7a6a54',TX.shingle,3));r.position.y=7;g.add(r);
   const ap=new T.Mesh(uvScale(new T.CylinderGeometry(3.2,3.2,6,10,1,false,0,Math.PI),8,6),wm);ap.position.set(0,3,7.5);ap.rotation.y=-Math.PI/2;ap.castShadow=true;g.add(ap);
@@ -2922,14 +2930,17 @@ function church(x,z,rot,opt){
   else{g.add(at(box(2,3,2,mat('#8a6a48',TX.wood,2)),0,10,-6));const tr=hipRoof(2,2,2.4,mat('#6e5e48',TX.shingle,2));tr.position.set(0,11.5,-6);g.add(tr);}
   g.add(at(box(1.8,2.6,0.2,mat('#3a2e24'),false),0,1.3,-7.55));
   // cintorín s kamenným múrikom a krížmi okolo kostola
-  if(!opt.noYard){const wmC=mat('#b8b0a0',TX.stone,2);for(const [px,pz,w,dd] of[[0,-16,22,0.6],[0,13,22,0.6],[-11,-1.5,0.6,29],[11,-1.5,0.6,29]]){const b_=box(w,1.0,dd,wmC);b_.position.set(px,0.5,pz);g.add(b_);}
-    const cr=mat('#5a4632');for(let i=0;i<10;i++){const px=(R()<.5?-1:1)*(5.5+R()*4),pz=-12+R()*22;g.add(at(box(0.12,1.1,0.12,cr,false),px,0.55,pz));g.add(at(box(0.6,0.12,0.12,cr,false),px,0.85,pz));}}
+  if(!opt.noYard){const wmC=mat('#b8b0a0',TX.stone,2);for(const [px,pz,w,dd] of[[0,-16,22,0.6],[0,13,22,0.6],[-11,-1.5,0.6,29],[11,-1.5,0.6,29]]){
+      // múr cintorína po kúskoch podľa terénu
+      const L=Math.max(w,dd),n=Math.ceil(L/2),ax=w>dd;for(let k=0;k<n;k++){const o=-L/2+(k+0.5)*L/n,lx=px+(ax?o:0),lz=pz+(ax?0:o);const gy=gl(lx,lz);const b_=box(ax?L/n+0.05:w,1.6,ax?dd:L/n+0.05,wmC);b_.position.set(lx,gy+0.2,lz);g.add(b_);}}
+    const cr=mat('#5a4632');for(let i=0;i<10;i++){const px=(R()<.5?-1:1)*(5.5+R()*4),pz=-12+R()*22;const gy=gl(px,pz);g.add(at(box(0.12,1.1,0.12,cr,false),px,gy+0.55,pz));g.add(at(box(0.6,0.12,0.12,cr,false),px,gy+0.85,pz));}}
   return g;
 }
 function buildVillages(){
   const V=PLACES.vinne;
-  village(V[0],V[1],Math.atan2(-68,12),14,12);
-  church(92,74,0.15,{tower:16});
+  // kostol sv. Anny: v západnom rade, oltár na východ k ulici, veža na západ – rovnako natočený ako domy
+  village(V[0],V[1],Math.atan2(-68,12),14,12,{skip:[4,6]});
+  {const d0=0.1736,d1=-0.9848,n0=0.9848,n1=0.1736;church(V[0]-d0*12-n0*17.5,V[1]-d1*12-n1*17.5,Math.atan2(n0,n1),{tower:16});}
   // mlyn na potoku pri Vinnom
   house(158,96,0.3,{smoke:false});const wh=new T.Mesh(new T.CylinderGeometry(2.8,2.8,0.8,14),mat('#6b4e32',TX.wood,2));wh.rotation.z=Math.PI/2;wh.position.set(155,tH(155,96)+2.2,99);wh.castShadow=true;scene.add(wh);anims.push(t=>{wh.rotation.x=t*0.8;});
   // Veľké a Malé Zalužice
@@ -2952,7 +2963,7 @@ function buildVillages(){
   {const vineG=new T.IcosahedronGeometry(0.85,1);vineG.scale(1.1,1.15,0.6);const postG=new T.CylinderGeometry(0.05,0.06,1.8,4);
    const NV=8*6*9;const vm=new T.InstancedMesh(vineG,mat('#64883f'),NV),pm=new T.InstancedMesh(postG,mat('#7a6248'),NV);let kv=0;const cv=new T.Color();
    for(let r=0;r<8;r++)for(let c=0;c<6;c++){const x0=40+c*12+r*1.5,z0=66+r*4.5,ca=Math.cos(0.35),sa=Math.sin(0.35);
-     for(let k=0;k<9;k++){const t=(k-4)*1.3;const x=x0+t*ca,z=z0-t*sa,y=tH(x,z);d.position.set(x,y+0.9,z);d.rotation.set(0,-0.35,0);d.scale.set(1+R()*0.3,0.9+R()*0.3,1);d.updateMatrix();vm.setMatrixAt(kv,d.matrix);
+     for(let k=0;k<9;k++){const t=(k-4)*1.3;const x=x0+t*ca,z=z0-t*sa,y=tH(x,z);if((x-110)*0.985+(z-108)*0.174>-21){vm.setMatrixAt(kv,new T.Matrix4().makeScale(0,0,0));pm.setMatrixAt(kv++,new T.Matrix4().makeScale(0,0,0));continue;}d.position.set(x,y+0.9,z);d.rotation.set(0,-0.35,0);d.scale.set(1+R()*0.3,0.9+R()*0.3,1);d.updateMatrix();vm.setMatrixAt(kv,d.matrix);
        cv.set('#64883f').offsetHSL((R()-0.5)*0.03,0,(R()-0.5)*0.08);vm.setColorAt(kv,cv);d.position.set(x,y+0.9,z);d.scale.set(1,1,1);d.updateMatrix();pm.setMatrixAt(kv++,d.matrix);}}
    vm.castShadow=true;pm.castShadow=true;scene.add(vm,pm);}
 }
@@ -2966,7 +2977,7 @@ function brookD(x,z){let m=1e9;for(let i=0;i<BROOK.length-1;i++){const a=BROOK[i
 const STOOK=[],stookM=[];
 function fieldBlock(cx,cz,rot,strips,len,bi,home){
   const c=Math.cos(rot),s=Math.sin(rot);
-  for(let i=0;i<strips;i++){const off=(i-strips/2)*7.2;const x=cx+off*c,z=cz-off*s;{let hit=false;for(let t=-len/2;t<=len/2;t+=4)if(brookD(x+t*s,z+t*c)<6)hit=true;if(hit)continue;}const m=mat('#ffffff',TX.field,6,{polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6});
+  for(let i=0;i<strips;i++){const off=(i-strips/2)*7.2;const x=cx+off*c,z=cz-off*s;{let hit=false;for(let t=-len/2;t<=len/2;t+=4)if(brookD(x+t*s,z+t*c)<6||CHURCHES.some(q=>Math.hypot(x+t*s-q[0],z+t*c-q[1])<19))hit=true;if(hit)continue;}const m=mat('#ffffff',TX.field,6,{polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6});
     const p=patch(x,z,6.6,len,rot,m,0.5);scene.add(p);fieldPatches.push({bi,m,v:(R()-0.5)*0.08});
     if(i%2===0)for(let t=-len/2+4;t<len/2-3;t+=6+R()*2){const jx=(R()-0.5)*3;STOOK.push({x:x+t*s+jx*c,z:z+t*c-jx*s,bi});}STRIPS.push({x,z,rot,len,bi,m,v:fieldPatches[fieldPatches.length-1].v,home:!!home,vil:cz>400?'zal':(cx<0?'mich':'vin')});}
 }
@@ -3351,17 +3362,17 @@ const VIEWS={
   hrad:{t:[0,H+8,-3],r:115,theta:-1.0,phi:1.05},
   rytieri:{t:[195,8,30],r:62,theta:1.25,phi:1.08},
   obliehanie:{t:[20,H-10,-95],r:170,theta:-1.9,phi:1.1},
-  dedina:{t:[115,10,110],r:150,theta:0.7,phi:1.0},
+  dedina:{t:[122,10,120],r:150,theta:0.7,phi:1.0},
   fields:{t:[170,8,190],r:220,theta:0.6,phi:0.85},
   mesto:{t:[-185,8,605],r:200,theta:0.55,phi:0.95},
-  kultura:{t:[-190,5,632],r:46,theta:0.25,phi:1.15},
+  kultura:{t:[-190,5,620],r:46,theta:0.25,phi:1.15},
   vodnyhrad:{t:[-232,8,600],r:95,theta:0.9,phi:1.0},
   valasi:{t:[-110,170,-425],r:90,theta:0.5,phi:1.0},
   cirkev:{t:[92,12,74],r:60,theta:1.0,phi:1.05},
   myty:{t:[-40,40,84],r:80,theta:0.3,phi:1.0},
   zaluzice:{t:[260,8,545],r:200,theta:0.4,phi:0.95},
   okolie:{t:[60,20,250],r:900,theta:0.2,phi:0.75},
-  ludia:{t:[113,3,114],r:34,theta:-0.4,phi:1.08},
+  ludia:{t:[121,4,118],r:34,theta:-0.4,phi:1.08},
   part_brana:{t:[-22,H+6,10],r:60,theta:-1.6,phi:1.08},
   part_palac:{t:[13,H+8,-1],r:66,theta:1.3,phi:1.0},
   part_kaplnka:{t:[23,H+5,1],r:48,theta:1.7,phi:1.05},
@@ -3434,7 +3445,7 @@ anims.push(t=>{if(hl){const v=(Math.sin(t*5)+1)/2*0.45;hl.forEach(([o])=>{if(o.m
 const HOT=[
   {id:'trojaky',p:[160,105,300]},{id:'panovnici',p:[-40,0,380],o:12},{id:'albert',p:[13.75,H+30,-1]},{id:'hrad',p:[-24,H+19,10]},{id:'zivot',p:[10,H+13,4]},
   {id:'rytieri',p:[195,0,30],o:12},{id:'obliehanie',p:[20,0,-150],o:18},{id:'dedina',p:[132,0,150],o:11},{id:'cirkev',p:[92,0,74],o:28},
-  {id:'mesto',p:[-150,0,625],o:18},{id:'kultura',p:[-190,0,632],o:17},{id:'valasi',p:[-110,0,-425],o:12},{id:'myty',p:[-40,0,84],o:8},
+  {id:'mesto',p:[-150,0,625],o:18},{id:'kultura',p:[-190,0,620],o:17},{id:'valasi',p:[-110,0,-425],o:12},{id:'myty',p:[-40,0,84],o:8},
   {id:'zaluzice',p:[262,0,545],o:16},{id:'okolie',p:[-140,0,5],o:20},{id:'ludia',p:[117,0,114],o:5}
 ].map(h=>{const v=new T.Vector3(...h.p);if(h.o!==undefined)v.y=tH(v.x,v.z)+h.o;return{id:h.id,v};});
 const NAMES=[['Veľké Zalužice',268,592,14,'Veľké Zalužice – prvá písomná zmienka 1249. Patrili k michalovskému panstvu.'],['Malé Zalužice',304,512,14,'Malé Zalužice – prvá písomná zmienka 1418. Vznikli na pozemkoch Veľkých Zalužíc.'],['Lažňany',345,600,12,'Lažňany – prvá písomná zmienka 1336. Založili ich obyvatelia Veľkých Zalužíc.'],['Laborec',riverX(470),470,6],['vodný hrad',-232,580,30,'Gotický vodný hrad pánov z Michaloviec s vodnou priekopou, nárožnými vežami a padacím mostom. Prepni obdobie a uvidíš dnešný kaštieľ.'],['Vihorlat',-60,-600,30],['Vinné',150,118,12,'Vinné – prvá písomná zmienka 1249, vtedy už s farou.'],
@@ -3493,7 +3504,7 @@ return{_step:(dt)=>{VS.t+=dt;tick({dt,t:VS.t});return renderer.domElement.toData
   joust(){if(typeof LIFE!=='undefined')LIFE.joust();},
   nextYear(){yearIdx=(yearIdx+1)%3;applyYear();return yearIdx;},
   cropsFor(){return[0,1,2].map(b=>CROPS[(b+yearIdx)%3].n);},
-  nudge,_ctl:()=>ctl,_scene:()=>scene,
+  nudge,_ctl:()=>ctl,_scene:()=>scene,_tH:(x,z)=>tH(x,z),_rD:(x,z)=>Math.min(riverD(x,z),brookD(x,z)),
   tH,
   setAlt(a){alt=a;if(a){const c=renderer.domElement;a.resize&&a.resize(c.clientWidth,c.clientHeight);}},
   get alt(){return alt;},
@@ -3625,12 +3636,12 @@ function build(api){
   const street=[[V[0]-dx*58,V[1]-dz*58],[V[0],V[1]],[V[0]+dx*58,V[1]+dz*58]];
   // DETAILNÉ POSTAVY (hrdinovia)
   const hero=(type,x,z,rot,act='idle')=>{const f=FIG.build(type);f.g.scale.setScalar(1.35);return worker(f,x,z,rot,act,{hero:true});};
-  hero('rytier',-33,13,-1.3);hero('sedliak',116,116,2.4,'idle');hero('sedliacka',119,112.5,-0.9,'idle');hero('mestan',PLACES.mich[0]+6,PLACES.mich[1]+12,2.6);
-  const kf=FIG.build('knaz');kf.g.scale.setScalar(1.35);walker(kf,[[95,68],[100,84],[108,100],[112,108]],{speed:0.75,hero:true,side:0,stop:4});
+  hero('rytier',-33,13,-1.3);hero('sedliak',V[0]-5,V[1]-2,2.4,'idle');hero('sedliacka',V[0]-2,V[1]-5.5,-0.9,'idle');hero('mestan',PLACES.mich[0]+6,PLACES.mich[1]+12,2.6);
+  const kf=FIG.build('knaz');kf.g.scale.setScalar(1.35);walker(kf,[[V[0]-dx*24-nx*5,V[1]-dz*24-nz*5],[V[0]-dx*12-nx*4.5,V[1]-dz*12-nz*4.5],[V[0]-dx*2-nx*3,V[1]-dz*2-nz*3],[V[0]+nx*2,V[1]+nz*2]],{speed:0.75,hero:true,side:0,stop:4});
   // VINNÉ – ulica, deti, studňa
   const vtypes=[['sedliacka','kosik'],['sedliak',null],['sedliacka','vedro'],['sedliak','motyka'],['sedliak',null],['sedliacka',null]];
   vtypes.forEach(([t,tool])=>walker(person(t,tool),street,{side:(R()<.5?-1:1)*1.6,stop:3}));
-  for(let i=0;i<3;i++){const k=FIG.crowd('dieta',i,null,0.62);walker(k,circle(V[0]+nx*-9,V[1]+nz*-9,4.5),{loop:true,speed:2.4,act:'play',side:0,start:i/3});}
+  for(let i=0;i<3;i++){const k=FIG.crowd('dieta',i,null,0.62);walker(k,circle(V[0]+nx*-8+dx*8,V[1]+nz*-8+dz*8,4.5),{loop:true,speed:2.4,act:'play',side:0,start:i/3});}
   worker(person('sedliacka','vedro'),V[0]+nx*4+1.6,V[1]+nz*4,Math.PI/2,'draw');
   worker(person('sedliak',null),V[0]+nx*7,V[1]+nz*7+2,-2.2,'talk');worker(person('sedliacka',null),V[0]+nx*7+1.2,V[1]+nz*7+3.2,1.2,'talk');
   // POLIA – žatva, kopanie, oranie
